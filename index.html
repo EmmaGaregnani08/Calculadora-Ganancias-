@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Impuesto a las Ganancias 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 20px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            height:100px;
+            width:100px;
+        }
+
+        .header h1 {
+            color: #b83124;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-title {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #b83124;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #b83124;
+            box-shadow: 0 0 0 3px rgba(184, 49, 36, 0.1);
+        }
+
+        .deduction-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .deduction-item:hover {
+            background: #f0f2f5;
+        }
+
+        .deduction-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #b83124;
+        }
+
+        .deduction-label {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .deduction-value {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-left: 5px;
+        }
+
+        .deduction-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #b83124;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #962820;
+        }
+
+        .qty-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .qty-display {
+            width: 40px;
+            text-align: center;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #b83124 0%, #d63a2e 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(184, 49, 36, 0.3);
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(184, 49, 36, 0.4);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-card.show {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-status {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-status.positive {
+            color: #2ecc71;
+        }
+
+        .result-status.negative {
+            color: #e74c3c;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-item-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-item-value {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .breakdown {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .breakdown-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .breakdown-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 18px;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .amount {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #2c3e50;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #2980b9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .deduction-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .deduction-right {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+       
+        <div class="header">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBqpcuzeSvsXYlewMsOu2-4ES9xvfppqb5Fg&s" alt="Logo SEGA" class="logo">
+            <h1>Calculadora Impuesto a las Ganancias 2025</h1>
+            <p>Empleados en relación de dependencia - Argentina</p>
+        </div>
+
+        
+        <div class="card">
+            <div class="card-title">💰 Paso 1: Ingrese su Sueldo Bruto Anual</div>
+            <div class="input-group">
+                <label for="sueldoBruto">Sueldo bruto anual (suma de los 12 meses + 1 de aguinaldo)</label>
+                <input type="number" id="sueldoBruto" placeholder="Escribí tu sueldo acá..." min="0" step="1000">
+            </div>
+            <div class="info-box">
+                <strong>Cargas Sociales</strong>
+                El sistema descuenta automáticamente el 17% de su sueldo bruto:
+                <br>• Jubilación: 11%
+                <br>• Obra Social: 3%
+                <br>• PAMI: 3%
+                <br><br>
+                <strong>Ejemplo:</strong> Si gana $50.000.000 anual, se descontarán $8.500.000 (17%)
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <div class="card-title">📋 Paso 2: Seleccione sus Deducciones</div>
+            <div class="info-box">
+                <strong>Deducciones Generales</strong>
+                Son gastos permitidos por ley que reducen la base imponible del impuesto.
+                Active solo las que correspondan a su situación personal.
+            </div>
+            <div id="deductions-container" style="margin-top: 20px;">
+                
+            </div>
+        </div>
+
+        
+        <button type="button" class="calculate-btn" onclick="calcularImpuesto()">🧮 Calcular Impuesto a las Ganancias</button>
+
+        
+        <div class="result-card" id="resultCard">
+            <div class="result-header">
+                <div class="result-status" id="resultStatus"></div>
+            </div>
+
+            
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="result-item-label">Impuesto Anual</div>
+                    <div class="result-item-value" id="impuestoAnual">$0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-item-label">Impuesto Mensual</div>
+                    <div class="result-item-value" id="impuestoMensual">$0</div>
+                    <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">(Anual ÷ 12 meses)</div>
+                </div>
+            </div>
+
+            
+            <div class="breakdown">
+                <div class="breakdown-title">📊 Cómo se calculó el impuesto</div>
+                <div class="breakdown-row">
+                    <span>1. Sueldo Bruto Anual</span>
+                    <span class="amount" id="detalleBruto">$0</span>
+                </div>
+                <div class="breakdown-row">
+                    <span>2. Menos: Cargas Sociales (17%)</span>
+                    <span class="amount" id="detalleCargas">-$0</span>
+                </div>
+                <div class="breakdown-row">
+                    <span>3. Menos: Mínimo No Imponible</span>
+                    <span class="amount" id="detalleMNI">-$26.143.532</span>
+                </div>
+                <div class="breakdown-row">
+                    <span>4. Menos: Deducciones Seleccionadas</span>
+                    <span class="amount" id="detalleDeducciones">-$0</span>
+                </div>
+                <div class="breakdown-row">
+                    <span>= Ganancia Neta Imponible</span>
+                    <span class="amount" id="detalleImponible">$0</span>
+                </div>
+                <div class="breakdown-row">
+                    <span style="color: #3498db;">5. Impuesto según escala</span>
+                    <span class="amount" id="detalleImpuesto" style="color: #e74c3c; font-size: 20px;">$0</span>
+                </div>
+            </div>
+
+            <div class="info-box"
+                style="margin-top: 20px; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3);">
+                <strong style="color: #3498db;">ℹ️ Información importante:</strong>
+                <span style="color: white;">
+                    El cálculo utiliza la tabla oficial de Ganancias 2025 con escalas progresivas del 5% al 35%.
+                    El impuesto se calcula solo sobre el excedente de cada tramo.
+                </span>
+            </div>
+        </div>
+
+        
+        <div class="footer">
+            <p><strong>Calculadora Impuesto a las Ganancias 2025</strong></p>
+            <p style="margin-top: 5px;">Valores actualizados según normativa vigente de ARCA</p>
+            <p style="margin-top: 10px; font-size: 12px;">
+                ⚠️ Los resultados son orientativos y educativos. Para cálculos definitivos,
+                consulte con un contador público matriculado.
+            </p>
+        </div>
+    </div>
+
+    <script>
+       
+        const MNI = 26143532.02; 
+        const CARGAS_SOCIALES = 0.17; 
+
+        
+        const deducciones = [
+            {
+                id: 'conyuge',
+                label: 'Cónyuge/Conviviente',
+                valor: 4245166,
+                multiple: false,
+                descripcion: '$4.245.166 por cónyuge/conviviente a cargo'
+            },
+            {
+                id: 'hijo',
+                label: 'Hijo/Hijastro',
+                valor: 2140852.77,
+                multiple: true,
+                descripcion: '$2.140.852,77 por cada hijo/hijastro'
+            },
+            {
+                id: 'hijoIncapacitado',
+                label: 'Hijo Incapacitado',
+                valor: 4281705.54,
+                multiple: true,
+                descripcion: '$4.281.705,54 por cada hijo incapacitado'
+            },
+            {
+                id: 'cuotasMedicas',
+                label: 'Cuotas Médico-Asistenciales',
+                valor: 0,
+                porcentaje: 0.05,
+                multiple: false,
+                descripcion: '5% de la ganancia neta (antes de MNI)'
+            },
+            {
+                id: 'seguroVida',
+                label: 'Seguro de Vida y Mixto',
+                valor: 573817,
+                multiple: false,
+                descripcion: '$573.817 anual por primas de seguro'
+            },
+            {
+                id: 'seguroRetiro',
+                label: 'Seguro de Retiro',
+                valor: 573817,
+                multiple: false,
+                descripcion: '$573.817 anual por seguro de retiro'
+            },
+            {
+                id: 'alquiler',
+                label: 'Alquiler de vivienda',
+                valor: 0,
+                especial: 'alquiler',
+                multiple: false,
+                descripcion: '40% + 10% del alquiler pagado (total 50%)'
+            },
+            {
+                id: 'credito',
+                label: 'Intereses Crédito Hipotecario',
+                valor: 20000,
+                multiple: false,
+                descripcion: '$20.000 anual por intereses'
+            },
+            {
+                id: 'donaciones',
+                label: 'Donaciones',
+                valor: 0,
+                porcentaje: 0.05,
+                multiple: false,
+                descripcion: '5% de la ganancia neta a entidades autorizadas'
+            },
+            {
+                id: 'sepelio',
+                label: 'Gastos de Sepelio',
+                valor: 996.23,
+                multiple: false,
+                descripcion: '$996,23 por gastos de sepelio'
+            },
+            {
+                id: 'domestico',
+                label: 'Servicio Doméstico',
+                valor: 4507505,
+                multiple: false,
+                descripcion: '$4.507.505 anual por aportes de personal doméstico'
+            },
+            {
+                id: 'educacion',
+                label: 'Gastos Educativos',
+                valor: 1803002,
+                multiple: false,
+                descripcion: '$1.803.002 anual por gastos de educación'
+            }
+        ];
+
+       
+        const tablaGanancias = [
+            { desde: 0, hasta: 1635136.56, pagaran: 0, porcentaje: 5, excedente: 0 },
+            { desde: 1635136.56, hasta: 3270273.12, pagaran: 81756.83, porcentaje: 9, excedente: 1635136.56 },
+            { desde: 3270273.12, hasta: 4905409.68, pagaran: 228919.12, porcentaje: 12, excedente: 3270273.12 },
+            { desde: 4905409.68, hasta: 7358114.52, pagaran: 425135.51, porcentaje: 15, excedente: 4905409.68 },
+            { desde: 7358114.52, hasta: 14716229.04, pagaran: 793041.23, porcentaje: 19, excedente: 7358114.52 },
+            { desde: 14716229.04, hasta: 22074343.56, pagaran: 2191082.99, porcentaje: 23, excedente: 14716229.04 },
+            { desde: 22074343.56, hasta: 33111515.34, pagaran: 3883449.33, porcentaje: 27, excedente: 22074343.56 },
+            { desde: 33111515.34, hasta: 49667273.02, pagaran: 6863485.71, porcentaje: 31, excedente: 33111515.34 },
+            { desde: 49667273.02, hasta: Infinity, pagaran: 11995770.59, porcentaje: 35, excedente: 49667273.02 }
+        ];
+
+      
+        function generarDeducciones() {
+            const container = document.getElementById('deductions-container');
+            deducciones.forEach(ded => {
+                const div = document.createElement('div');
+                div.className = 'deduction-item';
+                div.innerHTML = `
+                    <div class="deduction-left">
+                        <input type="checkbox" id="check_${ded.id}" onchange="toggleDeduction('${ded.id}')">
+                        <label class="deduction-label" for="check_${ded.id}">
+                            ${ded.label}
+                            <span class="deduction-value">${ded.descripcion}</span>
+                        </label>
+                    </div>
+                    <div class="deduction-right">
+                        ${ded.multiple ? `
+                            <div class="quantity-control" id="qty_${ded.id}" style="display: none;">
+                                <button type="button" class="qty-btn" onclick="cambiarCantidad('${ded.id}', -1)">−</button>
+                                <span class="qty-display" id="qty_display_${ded.id}">1</span>
+                                <button type="button" class="qty-btn" onclick="cambiarCantidad('${ded.id}', 1)">+</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+    
+        function toggleDeduction(id) {
+            const checkbox = document.getElementById(`check_${id}`);
+            const qtyControl = document.getElementById(`qty_${id}`);
+            if (qtyControl) {
+                qtyControl.style.display = checkbox.checked ? 'flex' : 'none';
+            }
+        }
+
+     
+        function cambiarCantidad(id, delta) {
+            const display = document.getElementById(`qty_display_${id}`);
+            let cantidad = parseInt(display.textContent) + delta;
+            if (cantidad < 1) cantidad = 1;
+            if (cantidad > 20) cantidad = 20; 
+            display.textContent = cantidad;
+        }
+
+       
+        function formatearMoneda(valor) {
+            return '$' + Math.round(valor).toLocaleString('es-AR');
+        }
+
+        
+        function calcularImpuesto() {
+           
+            const sueldoBruto = parseFloat(document.getElementById('sueldoBruto').value) || 0;
+
+            if (sueldoBruto <= 0) {
+                alert('⚠️ Por favor, ingrese un sueldo bruto válido mayor a cero.');
+                return;
+            }
+
+            
+            const cargasSociales = sueldoBruto * CARGAS_SOCIALES;
+            const sueldoNetoCargas = sueldoBruto - cargasSociales;
+
+            
+            let deduccionesTotales = 0;
+
+            deducciones.forEach(ded => {
+                const checkbox = document.getElementById(`check_${ded.id}`);
+                if (checkbox && checkbox.checked) {
+                    let valorDeduccion = ded.valor;
+
+                   
+                    if (ded.porcentaje) {
+                        valorDeduccion = sueldoNetoCargas * ded.porcentaje;
+                    }
+                   
+                    else if (ded.especial === 'alquiler') {
+                        valorDeduccion = sueldoNetoCargas * 0.5; 
+                    }
+
+                    
+                    if (ded.multiple) {
+                        const cantidad = parseInt(document.getElementById(`qty_display_${ded.id}`).textContent);
+                        valorDeduccion *= cantidad;
+                    }
+
+                    deduccionesTotales += valorDeduccion;
+                }
+            });
+
+           
+            let gananciaImponible = sueldoNetoCargas - MNI - deduccionesTotales;
+
+           
+            let impuestoAnual = 0;
+            let pagaGanancias = false;
+
+            if (gananciaImponible > 0) {
+                pagaGanancias = true;
+
+              
+                const tramo = tablaGanancias.find(t => gananciaImponible >= t.desde && gananciaImponible < t.hasta);
+
+                if (tramo) {
+                    
+                    const excedente = gananciaImponible - tramo.excedente;
+                    impuestoAnual = tramo.pagaran + (excedente * tramo.porcentaje / 100);
+                }
+            } else {
+                gananciaImponible = 0;
+            }
+
+           
+            const impuestoMensual = impuestoAnual / 12;
+
+           
+            document.getElementById('resultStatus').textContent = pagaGanancias
+                ? '❌ SÍ PAGA IMPUESTO A LAS GANANCIAS'
+                : '✅ NO PAGA IMPUESTO A LAS GANANCIAS';
+            document.getElementById('resultStatus').className = pagaGanancias ? 'result-status negative' : 'result-status positive';
+
+            document.getElementById('impuestoAnual').textContent = formatearMoneda(impuestoAnual);
+            document.getElementById('impuestoMensual').textContent = formatearMoneda(impuestoMensual);
+
+            document.getElementById('detalleBruto').textContent = formatearMoneda(sueldoBruto);
+            document.getElementById('detalleCargas').textContent = '-' + formatearMoneda(cargasSociales);
+            document.getElementById('detalleMNI').textContent = '-' + formatearMoneda(MNI);
+            document.getElementById('detalleDeducciones').textContent = '-' + formatearMoneda(deduccionesTotales);
+            document.getElementById('detalleImponible').textContent = formatearMoneda(gananciaImponible);
+            document.getElementById('detalleImpuesto').textContent = formatearMoneda(impuestoAnual);
+
+           
+            const resultCard = document.getElementById('resultCard');
+            resultCard.classList.add('show');
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+       
+        generarDeducciones();
+    </script>
+</body>
+
+</html>
